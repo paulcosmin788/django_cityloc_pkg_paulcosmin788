@@ -19,4 +19,4 @@ jobs:
           run: |
             cd django_cityloc_pkg_paulcosmin788
             python setup.py sdist bdist_wheel
-            twine upload --verbose --repository-url https://test.pypi.org/legacy/ -u "${{ secrets.TWINE_USERNAME }}" -p "${{ secrets.TWINE_PASSWORD }}" dist/*
+            twine upload --verbose --repository-url https://test.pypi.org/legacy/ dist/*
