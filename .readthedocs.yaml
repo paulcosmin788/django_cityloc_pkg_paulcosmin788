@@ -5,6 +5,6 @@ build:
     python: "3.11"
 python:
   install:
-    - requirements: django_cityloc_pkg_paulcosmin788/requirements.txt
+    - requirements: requirements.txt
 sphinx:
    configuration: docs/conf.py
