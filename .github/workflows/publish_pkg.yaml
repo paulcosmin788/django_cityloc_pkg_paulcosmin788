@@ -5,9 +5,14 @@ on:
 jobs:
     deploy:
         runs-on: ubuntu-22.04
+        defaults:
+          run:
+            working-directory: django_cityloc_pkg_paulcosmin788
         steps:
         - uses: actions/checkout@v3
         - uses: actions/setup-python@v3
+          with:
+            python-version: '3.9'
         - name: Install dependencies
           run: |
             python -m pip install --upgrade pip
@@ -17,6 +22,5 @@ jobs:
             TWINE_USERNAME: ${{ secrets.TWINE_USERNAME }}
             TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
           run: |
-            cd django_cityloc_pkg_paulcosmin788
             python setup.py sdist bdist_wheel
             twine upload --verbose --repository-url https://test.pypi.org/legacy/ dist/*
